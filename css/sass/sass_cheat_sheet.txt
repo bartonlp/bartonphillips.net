@@ -1,0 +1,64 @@
+
+SASS (SCSS) CHEAT SHEET - SIMPLE FEATURES
+
+----------------------------------------
+🔹 VARIABLES
+----------------------------------------
+$main-color: #3498db;
+$padding: 10px;
+
+----------------------------------------
+🔹 NESTING (&)
+----------------------------------------
+.button {
+  color: white;
+
+  &:hover {
+    color: $main-color;
+  }
+
+  span {
+    font-weight: bold;
+  }
+}
+
+----------------------------------------
+🔹 MIXINS
+----------------------------------------
+@mixin rounded($radius) {
+  border-radius: $radius;
+  border: 1px solid #ccc;
+}
+
+.box {
+  @include rounded(5px);
+}
+
+----------------------------------------
+🔹 PLACEHOLDERS + @extend
+----------------------------------------
+%clickable {
+  cursor: pointer;
+  user-select: none;
+}
+
+.item {
+  @extend %clickable;
+}
+
+----------------------------------------
+🔹 @use INSTEAD OF @import
+----------------------------------------
+// _theme.scss
+$font-size: 16px !default;
+
+// main.scss
+@use 'theme' as *;
+body { font-size: $font-size; }
+
+----------------------------------------
+🔹 CLI COMMANDS
+----------------------------------------
+sass input.scss output.css
+sass --watch input.scss:output.css
+sass --style=compressed input.scss output.css

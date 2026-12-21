@@ -1,64 +1,97 @@
 /* Barton Phillips CSS */
-/* This file is used by bartonphillips.com and by bartonlp.com */
-
-/* This is a 'Reset' css */
-
-@import 'hitcounter.css';
-
+/* This file is the default for SiteClass if the $S->defaultCss is not set. */
+/* Import the 'hitcounter'. This has a :root with the --blpHitcntr* variables. */
 /*
-:root
-If you have another css file with the same var but different values that will take precidence 
-(just like everything else)
+  The #hitCounter... are for the SiteClass::getCounterWigget() which can be at the bottom of the page.
+  #F5DEB3==rgb(245,222,179) is 'wheat' for the background
+  rgb(123, 16, 66) is a burgundy for the number
 */
 :root {
-  --blpBodyBgColor:  hsla(144, 100%, 95%, 0.6); /*#e6fff0;*/
   --blpHitcntrBgColor: #F5DEB3;
   --blpHitcntrBorder: 8px ridge yellow;
   --blpHitcntrColor: rgb(123, 16, 66);
-  --blpFontSize: calc(16px + .3vw);
 }
+
+#hitCounter {
+  margin-left: auto;
+  margin-right: auto;
+  width: 50%;
+  text-align: center;
+}
+
+#hitCountertbl {
+  font-size: 1em;
+  width: 0;
+  border: var(--blpHitcntrBorder); /*8px ridge yellow;*/
+  margin-left: auto;
+  margin-right: auto;
+  background-color: var(--blpHitcntrBgColor);
+}
+
+#hitCountertr {
+  width: 0;
+  border: var(--blpHitcntrBorder);
+  margin-left: auto;
+  margin-right: auto;
+  background-color: var(--blpHitcntrBgColor);
+}
+
+#hitCounterth {
+  color: var(--blpHitcntrColor);
+}
+
+/*
+If you have another css file with the same var but different values, that will take precidence 
+(just like everything else.)
+*/
+:root {
+  --blpBodyBgColor: hsla(144, 100%, 95%, 0.6); /*#e6fff0;*/
+  --blpFontSize: clamp(16px, 1.6vw, 25px);
+}
+
 @font-face {
-  font-family: 'FontFace';
-  src: url(../fonts/ibm-plex-otf/IBMPlexSans-Regular.otf);
+  font-family: "FontFace"; /* This my custome name for the font-family. */
+  src: url(../fonts/ibm-plex-otf/IBMPlexSans-Regular.otf) format("opentype");
 }
 * {
   box-sizing: border-box;
 }
+
 /* Get RID of the blue border around the following */
 /* If you really want it add it in your css! */
 input:focus, button:focus, a:focus, textarea:focus {
   outline: none;
 }
+
 html {
   margin: auto;
   font-size: var(--blpFontSize);
 }
+
+#content input, #content textarea {
+  font-size: var(--blpFontSize);
+}
+
 body {
   background-color: var(--blpBodyBgColor); /*#e6fff0;*/
-  font-family: 'FontFace'; 
-  padding: .5rem;
+  font-family: "FontFace";
+  padding: 0.5rem;
 }
+
 header {
   text-align: center;
-}      
+}
+
 footer {
   text-align: center;
 }
+
 .center {
   text-align: center;
 }
+
 ul {
   line-height: 150%;
 }
-/* for BIG screens */
-@media (min-width: 1600px) {
-  html {
-    font-size: calc(22px + .4vw);
-  }
-}
-/* BLP 2021-10-13 -- Need to add this at some point
-@media (hover: none) and (pointer: coarse) {
-}
-@media (hover: hover) and (pointer: fine) and (max-width: 1000px) {
-}
-*/
+
+/*# sourceMappingURL=blp.css.map */

@@ -6,7 +6,7 @@
 // The key is restricted to our domains, see:
 // https://console.cloud.google.com/google/maps-apis/overview?project=barton-1324.
 
-// IMPORTANT: geo.js makes geoAjax. It is loaded via
+// IMPORTANT: geo.js sets up the 'geoAjax' value. It is loaded via
 // SiteClass::getPageHead().
 
 'use strict';
@@ -15,12 +15,28 @@ var map, marker;
 
 var uiheight, uiwidth, uitop, uileft, resized = false;
 
-// This initializes gooble maps. We use the Element with id
+// This initializes google maps. We use the Element with id
 // 'geocontainer' to hold the maps.
+// This is from the callback in the maps.googleapis.com line sited above.
+
+/*
+function initMap() {
+  let el = document.getElementById("geocontainer");
+  map = new google.maps.Map(el);
+  marker = new google.maps.Marker();
+}
+*/
 
 function initMap() {
-  map = new google.maps.Map(document.getElementById("geocontainer"));
-  marker = new google.maps.Marker();
+  let el = document.getElementById("geocontainer");
+
+  map = new google.maps.Map(el, {
+    mapId: "DEMO_MAP_ID"
+  });
+
+  marker = new google.maps.marker.AdvancedMarkerElement({
+    map: map
+  });
 }
 
 // Is this a mobile device? Only for index.php, webstats.php and
@@ -32,7 +48,6 @@ function isMobile() {
 
 // If we have done initMap then we should check to see if this is a
 // mobile device.
-// This will set viewport for index.php, webstats.php and getcookie.php
 
 if(isMobile()) {
   $("meta[name*='viewport']").attr({"content":"width=device-width initial-scale=.7"});
@@ -51,19 +66,23 @@ $("#geomsg").html("Click on table row to view map.<br>" +
 $(".OLD").closest("tr").hide(); // Hide OLD and
 $(".ME").closest("tr").hide(); // Hide me at start. Show only TODAY
 
-// #location is ONLY in bartonphillips.com/index.i.php
+// #location is in bartonphillips.com/index.i.php and
+// bartonphillips.com/findip.php
 
 $("#location i, #geo i").on("click", function(e) { // BLP 2023-10-12 - removed meaningless: #location li:nth-of-type(2) i.green:first-of-type, 
   let gps = ($(this).text()).split(",");
+
   const pos = {
     lat: parseFloat(gps[0]),
     lng: parseFloat(gps[1])
   }
+  marker.position = pos;
+  marker.map = map;
 
-  marker.setOptions( {
-    position: pos,
-    map,
-    visible: true
+  map.setOptions({
+    center: pos,
+    zoom: 9,
+    mapTypeId: google.maps.MapTypeId.HYBRID
   });
 
   map.setOptions( {center: pos, zoom: 9, mapTypeId: google.maps.MapTypeId.HYBRID} );
@@ -92,52 +111,57 @@ $("#location i, #geo i").on("click", function(e) { // BLP 2023-10-12 - removed m
   e.stopPropagation();
 });
 
-// Only used in getcookie.php
+$("#members tbody tr td:nth-of-type(4)").on("click", function(e) {
+  let finger = $(this).text();
+  let self = this;
+  let flag = false;
+  
+  $("#mygeo tbody tr").each(function() {
+    const t = $("td:nth-of-type(3)", this).text();
 
-$(".reset").on("click", function() {
-  let cookieName = $('span', this).text();
-  let self = this; // pass this into the ajax
-
-  $.ajax({
-    url: geoAjax,
-    data: { page: 'reset', name: cookieName, mysitemap: mysitemap },
-    type: 'post',
-    success: function(data) {
-      console.log("return: " + data);
-      $(self).parent().remove();
-    },
-    error: function(err) {
-      console.log(err);
+    if(finger === t) {
+      console.log("Match found! Text:", finger, t);
+      const pos = {
+        lat: parseFloat($("td:first-of-type", this).text()),
+        lng: parseFloat($("td:nth-of-type(2)", this).text())
+      }
+      doMygeoClick(pos, e, self);
+      flag = true;
+      return false;
     }
   });
+  if(flag === false) {
+    console.log("finger (" + finger + ") not found");
+
+    $(self).closest("tr").css({"background-color": "pink", color: "white"});
+  }
 });
 
 // If the row is clicked show the map
 // #mygeo is in getcookie.php and webstat.php
 
 $("#mygeo tbody tr").on("click", function(e) {
-  let lat = parseFloat($("td:first-of-type", this).text());
-  let lng = parseFloat($("td:nth-of-type(2)", this).text());
   const pos = {
-    lat: lat,
-    lng: lng,
+    lat: parseFloat($("td:first-of-type", this).text()),
+    lng: parseFloat($("td:nth-of-type(2)", this).text())
   };
 
-  marker.setOptions( {
-    position: pos,
-    map,
-    visible: true
-  });
+  doMygeoClick(pos, e, this);
+});
 
+function doMygeoClick(pos, e, self) {
+  marker.position = pos;
+  marker.map = map;
+  
   if($("#tracker tbody #outer").length) {
     $("#geotable").append($("#outer"));
   }
   
   map.setOptions( {center: pos, zoom: 9, mapTypeId: google.maps.MapTypeId.HYBRID} );
 
-  $(this).closest("tr").css({"background-color": "green", color: "white"});
+  $(self).closest("tr").css({"background-color": "green", color: "white"});
 
-  let t = $(this).offset().top + $(this).height() + 10;
+  let t = $(self).offset().top + $(self).height() + 10;
 
   let h, w, l;
   
@@ -159,7 +183,7 @@ $("#mygeo tbody tr").on("click", function(e) {
   }
   $("#outer").css({top: t, left: l, width: w, height: h}).show();
   e.stopPropagation();
-});
+};
 
 // I don't want to have the drag be remembered!
 //$("#outer").on("drag", function(e, ui) {

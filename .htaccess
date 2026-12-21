@@ -1,75 +1,64 @@
+# From ChatGPT -- Seymour.
+# Disable directory listing
 Options -Indexes
 
+# Cookieless domain: Remove all cookie headers from requests/responses
+Header always unset Set-Cookie
+Header always unset Cookie
+RequestHeader unset Cookie
+
 Header set Access-Control-Allow-Origin "*"
-Header set Access-Control-Expose-Headers: Content-Length
+Header set Access-Control-Allow-Methods "GET, POST, OPTIONS"
+Header set Access-Control-Allow-Headers "Origin, Content-Type, Accept, Authorization"
 
-<RequireAll>
- Require all granted
-</RequireAll>
+# Open access
+Require all granted
 
-SetEnv SITELOADNAME /var/www/vendor/bartonlp/site-class/includes/siteload.php
-setEnv SITECLASS_DIR /var/www/vendor/bartonlp/site-class/includes
+# Site-specific environment variables
+SetEnv SITELOADNAME /var/www/vendor/bartonlp/site-class/src/siteload.php
 
-SetEnv session.use_cookies '0'
-
+# Disable HTTP caching headers for dynamic content
 Header unset Pragma
 FileETag None
 Header unset ETag
 
-# BEGIN EXPIRES
+# Expire rules — long-lived caching for static assets
 ExpiresActive On
 ExpiresDefault "access plus 10 days"
 ExpiresByType text/html A0
 ExpiresByType text/plain A0
-ExpiresByType application/x-javascript A0
-ExpiresByType application/javascript A0 
-ExpiresByType text/css "access plus 1 month"
-ExpiresByType image/gif "access plus 1 month"
-ExpiresByType image/png "access plus 1 month"
-ExpiresByType image/jpeg "access plus 1 month"
+ExpiresByType application/javascript "access plus 1 year"
+ExpiresByType text/javascript "access plus 1 year"
+ExpiresByType text/css "access plus 1 year"
+ExpiresByType image/gif "access plus 1 year"
+ExpiresByType image/png "access plus 1 year"
+ExpiresByType image/jpeg "access plus 1 year"
 ExpiresByType application/x-icon "access plus 1 year"
-# END EXPIRES
+ExpiresByType font/woff "access plus 1 year"
+ExpiresByType font/ttf "access plus 1 year"
 
-# BEGIN NO Cookies for static items
-<FilesMatch "\.(js|css|jpg|png|jpeg|gif|xml|json|txt|pdf|mov|avi|otf|woff|ico|swf)$">
- 	RequestHeader unset Cookie
- 	Header unset Cookie
- 	Header unset Set-Cookie
+# Remove cookies from static content responses
+<FilesMatch "\.(js|css|jpg|png|jpeg|gif|xml|json|txt|pdf|mov|avi|otf|woff|ico|swf|ttf)$">
+  RequestHeader unset Cookie
+  Header unset Cookie
+  Header unset Set-Cookie
 </FilesMatch>
-# END NO Cookies
 
-AddType application/x-javascript .js
+# MIME types
+AddType application/javascript .js
 AddType text/css .css
 AddType text/xml .xml
 AddType text/cache-manifest .manifest
-AddType application/x-font-woff .woff
-AddType application/x-font-ttf .ttf
+AddType font/woff .woff
+AddType font/ttf .ttf
 
+# Character encoding
 AddDefaultCharset UTF-8
 
-RewriteEngine on
-RewriteCond %{HTTP_USER_AGENT} "baiduspider" [NC]
-RewriteRule (.*) - [F,L]
-
-
-# BLP 2014-09-14 -- track robots that look at robots.txt
-RewriteRule ^robots\.txt$ robots.php [L,NC]
-RewriteRule ^Sitemap\.xml$ sitemap.php [L,NC]
-
-# rewrite the address of csstest.css to tracker.php?csstest
-#RewriteRule ^csstest-(.*)\.css$ tracker.php?id=$1&page=csstest [L,QSA]
-
-RewriteRule ^(aboutwebsite\.php|webstats\.php|webstats-ajax\.php|geoAjax\.php|getcookie\.php|robots\.php|sitemap\.php|js/webstats\.js|js/tracker\.js)(.*)$ https://bartonlp.com/otherpages/$1$2 [L]
-
-RewriteRule ^(\.git|other)/.*$ - [F,L]
-RewriteRule ^(\.gitignore|mysitemap\.json)$  - [F,L]
-
-# Do compression of the followin types
-
+# Compression
 AddOutputFilterByType DEFLATE \
   "application/atom+xml" \
   "application/javascript" \
-  "application/x-javascript" \
   "application/json" \
   "application/ld+json" \
   "application/manifest+json" \
@@ -78,9 +67,6 @@ AddOutputFilterByType DEFLATE \
   "application/schema+json" \
   "application/vnd.geo+json" \
   "application/vnd.ms-fontobject" \
-  "application/x-font-ttf" \
-  "application/x-font-woff" \
-  "application/x-web-app-manifest+json" \
   "application/xhtml+xml" \
   "application/xml" \
   "font/opentype" \
@@ -94,3 +80,17 @@ AddOutputFilterByType DEFLATE \
   "text/vtt" \
   "text/x-component" \
   "text/xml"
+
+# Rewrite engine for security and SEO rules
+RewriteEngine on
+
+# Block specific bots
+RewriteCond %{HTTP_USER_AGENT} "baiduspider" [NC]
+RewriteRule (.*) - [F,L]
+
+# Route robots.txt and sitemap.xml through PHP handler if needed
+RewriteRule ^robots\.txt$ robots.php [L,NC]
+RewriteRule ^Sitemap\.xml$ sitemap.php [L,NC]
+
+# Block access to .git or sensitive folders
+RewriteRule ^(\.git|other)/.*$ - [F,L]

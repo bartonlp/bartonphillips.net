@@ -54,12 +54,12 @@ function bannershow() {
     
   var image = new Image;
   image.src = bannerImages[binx++];
-  $(image).load(function() {
+  $(image).on("load", function() {
     $("#show img").attr('src', image.src);
     setTimeout(function() { bannershow(); }, 5000);
   });
 
-  $(image).error(function(err) {
+  $(image).on("error", function(err) {
     console.log(err);
     setTimeout(function() { bannershow(); }, 5000);
   });

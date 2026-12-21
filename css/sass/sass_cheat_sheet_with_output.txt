@@ -1,0 +1,107 @@
+
+SASS (SCSS) CHEAT SHEET - WITH OUTPUT
+
+----------------------------------------
+🔹 VARIABLES
+----------------------------------------
+SCSS:
+$main-color: #3498db;
+
+.button {
+  color: $main-color;
+}
+
+CSS:
+.button {
+  color: #3498db;
+}
+
+----------------------------------------
+🔹 NESTING (&)
+----------------------------------------
+SCSS:
+.button {
+  color: white;
+
+  &:hover {
+    color: red;
+  }
+
+  span {
+    font-weight: bold;
+  }
+}
+
+CSS:
+.button {
+  color: white;
+}
+.button:hover {
+  color: red;
+}
+.button span {
+  font-weight: bold;
+}
+
+----------------------------------------
+🔹 MIXINS
+----------------------------------------
+SCSS:
+@mixin rounded($radius) {
+  border-radius: $radius;
+  border: 1px solid #ccc;
+}
+
+.box {
+  @include rounded(5px);
+}
+
+CSS:
+.box {
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+----------------------------------------
+🔹 PLACEHOLDERS + @extend
+----------------------------------------
+SCSS:
+%clickable {
+  cursor: pointer;
+  user-select: none;
+}
+
+.item {
+  @extend %clickable;
+}
+
+CSS:
+.item {
+  cursor: pointer;
+  user-select: none;
+}
+
+----------------------------------------
+🔹 @use INSTEAD OF @import
+----------------------------------------
+SCSS (_theme.scss):
+$font-size: 16px !default;
+
+SCSS (main.scss):
+@use 'theme' as *;
+
+body {
+  font-size: $font-size;
+}
+
+CSS:
+body {
+  font-size: 16px;
+}
+
+----------------------------------------
+🔹 CLI COMMANDS
+----------------------------------------
+sass input.scss output.css
+sass --watch input.scss:output.css
+sass --style=compressed input.scss output.css

@@ -1,0 +1,49 @@
+/* Barton Phillips CSS */
+/* This file is the default for SiteClass if the $S->defaultCss is not set. */
+// This is a scss file. It creates a css file. Run: sass blp.scss blp.css
+
+/* Import the 'hitcounter'. This has a :root with the --blpHitcntr* variables. */
+@use 'hitcounter' as *;
+
+/*
+If you have another css file with the same var but different values, that will take precidence 
+(just like everything else.)
+*/
+:root {
+  --blpBodyBgColor:  hsla(144, 100%, 95%, 0.6); /*#e6fff0;*/
+  --blpFontSize: clamp(16px, 1.6vw, 25px);
+}
+@font-face {
+  font-family: 'FontFace'; /* This my custome name for the font-family. */
+  src: url(../fonts/ibm-plex-otf/IBMPlexSans-Regular.otf) format('opentype');
+}
+* {
+  box-sizing: border-box;
+}
+/* Get RID of the blue border around the following */
+/* If you really want it add it in your css! */
+input:focus, button:focus, a:focus, textarea:focus {
+  outline: none;
+}
+html {
+  margin: auto;
+  font-size: var(--blpFontSize);
+}
+#content input, #content textarea { font-size: var(--blpFontSize); }
+body {
+  background-color: var(--blpBodyBgColor); /*#e6fff0;*/
+  font-family: 'FontFace'; 
+  padding: .5rem;
+}
+header {
+  text-align: center;
+}      
+footer {
+  text-align: center;
+}
+.center {
+  text-align: center;
+}
+ul {
+  line-height: 150%;
+}

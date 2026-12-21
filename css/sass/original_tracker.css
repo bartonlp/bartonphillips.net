@@ -1,0 +1,93 @@
+
+/* 1 is id, 2 is ip address */
+#trackertbl td:nth-of-type(1), #trackertbl td:nth-of-type(2) {
+  cursor: pointer;
+}
+/* 4 is page*/
+#trackertbl td:nth-of-type(4) {
+  overflow-x: auto; max-width: 100px; white-space: pre;
+  cursor: pointer;
+}
+/* 5 is botAsBits */
+#trackertbl td:nth-of-type(5) {
+  max-width: 20px;
+  cursor: pointer;
+}
+/* 6 is finger */
+#trackertbl td:nth-of-type(6) {
+  overflow-x: auto; max-width: 100px; white-space: pre;
+  cursor: pointer;
+}
+/* 9 is agent */
+#trackertbl td:nth-of-type(9) {
+  overflow-x: auto; max-width: 100px; white-space: pre;
+  cursor: pointer;
+}
+/* 10 is referer */
+#trackertbl td:nth-of-type(10) {
+  overflow-x: auto; max-width: 100px; white-space: pre;
+  cursor: pointer;
+}
+/* 12 is javascript */
+#trackertbl td:nth-of-type(12) { cursor: pointer;}
+/* 13 is error */
+#trackertbl td:nth-of-type(13) {
+  overflow-x: auto;
+  max-width: 100px;
+  white-space: pre;
+  cursor: pointer;
+}
+#trackerContainer, #botsContainer, #mygeo, #daycounts {
+  width: 100%;
+}
+#trackertbl { position: relative; font-size: 16px; width: 100%; }
+#trackerContainer td { padding-left: 10px; padding-right: 10px; }
+#botsContainer td { padding-left: 10px; padding-right: 10px; }
+/* agent field */
+#botsContainer td:nth-of-type(2) { word-break: break-all; width: 900px; }
+#botstbl, #botsiptbl, #mygeo, #dayrecords { width: 100%; }
+#botstbl, #botsiptbl { position: relative; }
+#botstbl td:nth-of-type(5), #botstbl td:nth-of-type(6),
+#botsiptbl td:nth-of-type(5), #botsiptbl td:nth-of-type(6) { cursor: pointer; }
+#form th { text-align: left; padding-right: 10px; font-size: 18px; }
+#locationx { font-size: 18px; }
+input { width: 1000px; font-size: 18px; padding-right: 10px; padding-left: 10px; }
+button { border-radius: 5px; background: green; color: white; font-size: 18px; }
+/* mygeo is the table */
+#mygeo td {
+  cursor: pointer;
+}
+#mygeo th {
+  width: 220px;
+}
+#mygeo td { padding-left: 10px; padding-right: 10px; }
+/* geo is the div for the google maps image */
+#geocontainer {
+  width: 100%;
+  height: 99%;
+  margin-right: auto;
+  border: 5px solid black;
+  z-index: 100;
+}
+#removemsg {
+  color: white;
+  background: red;
+  border-radius: 5px;
+  padding: 4px;
+  margin: 2px 0 2px 2px;
+  z-index: 100;
+}
+#outer {
+  display: none;
+  position: absolute;
+  background: white;
+  z-index: 99;
+  padding-bottom: 30px;
+  border: 5px solid red;
+}
+#location i { cursor: pointer; }
+.green { color: green; }
+.botas { color: green; }
+/* BLP 2024-07-17 - MORE */
+#ip2info { margin-top: 5px; margin-bottom: 20px; }
+#ip2info td { padding: 5px; }
