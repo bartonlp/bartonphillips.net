@@ -1,6 +1,9 @@
-/* Barton Phillips CSS */
-/* This file is the default for SiteClass if the $S->defaultCss is not set. */
-/* Import the 'hitcounter'. This has a :root with the --blpHitcntr* variables. */
+/*
+ * Barton Phillips CSS
+ * Default stylesheet for SiteClass.
+ *
+ * Compile: sass blp.scss blp.css
+ */
 /*
   The #hitCounter... are for the SiteClass::getCounterWigget() which can be at the bottom of the page.
   #F5DEB3==rgb(245,222,179) is 'wheat' for the background
@@ -40,27 +43,21 @@
   color: var(--blpHitcntrColor);
 }
 
-/*
-If you have another css file with the same var but different values, that will take precidence 
-(just like everything else.)
-*/
+/* Default variables */
 :root {
-  --blpBodyBgColor: hsla(144, 100%, 95%, 0.6); /*#e6fff0;*/
+  --blpBodyBgColor: hsla(144, 100%, 95%, 0.6);
   --blpFontSize: clamp(16px, 1.6vw, 25px);
 }
 
+/* Fonts */
 @font-face {
-  font-family: "FontFace"; /* This my custome name for the font-family. */
+  font-family: "FontFace";
   src: url(../fonts/ibm-plex-otf/IBMPlexSans-Regular.otf) format("opentype");
+  font-display: swap;
 }
+/* General layout */
 * {
   box-sizing: border-box;
-}
-
-/* Get RID of the blue border around the following */
-/* If you really want it add it in your css! */
-input:focus, button:focus, a:focus, textarea:focus {
-  outline: none;
 }
 
 html {
@@ -68,24 +65,27 @@ html {
   font-size: var(--blpFontSize);
 }
 
-#content input, #content textarea {
-  font-size: var(--blpFontSize);
-}
-
 body {
-  background-color: var(--blpBodyBgColor); /*#e6fff0;*/
-  font-family: "FontFace";
+  background-color: var(--blpBodyBgColor);
+  font-family: "FontFace", sans-serif;
   padding: 0.5rem;
 }
 
-header {
-  text-align: center;
+/* Form controls */
+#content input,
+#content textarea {
+  font-size: var(--blpFontSize);
 }
 
-footer {
-  text-align: center;
+/* Keyboard accessibility */
+:is(input, button, a, textarea, select):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
 }
 
+/* Text alignment */
+header,
+footer,
 .center {
   text-align: center;
 }
